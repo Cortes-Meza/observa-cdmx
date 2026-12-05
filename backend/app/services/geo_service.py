@@ -1,4 +1,3 @@
-cat << 'EOF' > backend/app/services/geo_service.py
 import json
 from pathlib import Path
 
@@ -20,4 +19,3 @@ def obtener_mapa_base():
         with RUTA_GEOJSON.open("r", encoding="utf-8") as f:
             _mapa_cache = json.load(f)
     return _mapa_cache
-EOF
