@@ -1,0 +1,760 @@
+{
+  "meta": {
+    "fuentes": [
+      "CONAPO Proyecciones 1990-2040",
+      "INEGI CPV 2020"
+    ],
+    "nivel": "alcaldia_y_entidad"
+  },
+  "serie_cdmx_1990_2040": [
+    {
+      "ano": 2024,
+      "pob_total": 9204018,
+      "primera_infancia_0_4": 455157,
+      "infancia_5_14": 1070765,
+      "adolescencia_15_19": 638858,
+      "adultos_mayores_60_mas": 1589347,
+      "pct_60_mas": 17.27
+    },
+    {
+      "ano": 2025,
+      "pob_total": 9183658,
+      "primera_infancia_0_4": 446607,
+      "infancia_5_14": 1030676,
+      "adolescencia_15_19": 629076,
+      "adultos_mayores_60_mas": 1642327,
+      "pct_60_mas": 17.88
+    },
+    {
+      "ano": 2026,
+      "pob_total": 9159966,
+      "primera_infancia_0_4": 438043,
+      "infancia_5_14": 992469,
+      "adolescencia_15_19": 618166,
+      "adultos_mayores_60_mas": 1694937,
+      "pct_60_mas": 18.5
+    },
+    {
+      "ano": 2027,
+      "pob_total": 9132734,
+      "primera_infancia_0_4": 429210,
+      "infancia_5_14": 956935,
+      "adolescencia_15_19": 605378,
+      "adultos_mayores_60_mas": 1747111,
+      "pct_60_mas": 19.13
+    },
+    {
+      "ano": 2028,
+      "pob_total": 9102136,
+      "primera_infancia_0_4": 420451,
+      "infancia_5_14": 923389,
+      "adolescencia_15_19": 590779,
+      "adultos_mayores_60_mas": 1798961,
+      "pct_60_mas": 19.76
+    },
+    {
+      "ano": 2029,
+      "pob_total": 9068610,
+      "primera_infancia_0_4": 411663,
+      "infancia_5_14": 891539,
+      "adolescencia_15_19": 575002,
+      "adultos_mayores_60_mas": 1850503,
+      "pct_60_mas": 20.41
+    },
+    {
+      "ano": 2030,
+      "pob_total": 9032705,
+      "primera_infancia_0_4": 402941,
+      "infancia_5_14": 861182,
+      "adolescencia_15_19": 558766,
+      "adultos_mayores_60_mas": 1901714,
+      "pct_60_mas": 21.05
+    },
+    {
+      "ano": 2031,
+      "pob_total": 8994951,
+      "primera_infancia_0_4": 394280,
+      "infancia_5_14": 834052,
+      "adolescencia_15_19": 541237,
+      "adultos_mayores_60_mas": 1952481,
+      "pct_60_mas": 21.71
+    },
+    {
+      "ano": 2032,
+      "pob_total": 8955799,
+      "primera_infancia_0_4": 385649,
+      "infancia_5_14": 811461,
+      "adolescencia_15_19": 521700,
+      "adultos_mayores_60_mas": 2002551,
+      "pct_60_mas": 22.36
+    },
+    {
+      "ano": 2033,
+      "pob_total": 8915667,
+      "primera_infancia_0_4": 377035,
+      "infancia_5_14": 792140,
+      "adolescencia_15_19": 501144,
+      "adultos_mayores_60_mas": 2051645,
+      "pct_60_mas": 23.01
+    },
+    {
+      "ano": 2034,
+      "pob_total": 8874820,
+      "primera_infancia_0_4": 368424,
+      "infancia_5_14": 775332,
+      "adolescencia_15_19": 479900,
+      "adultos_mayores_60_mas": 2099336,
+      "pct_60_mas": 23.65
+    },
+    {
+      "ano": 2035,
+      "pob_total": 8833389,
+      "primera_infancia_0_4": 359797,
+      "infancia_5_14": 760265,
+      "adolescencia_15_19": 458576,
+      "adultos_mayores_60_mas": 2145056,
+      "pct_60_mas": 24.28
+    },
+    {
+      "ano": 2036,
+      "pob_total": 8791338,
+      "primera_infancia_0_4": 351153,
+      "infancia_5_14": 745389,
+      "adolescencia_15_19": 440298,
+      "adultos_mayores_60_mas": 2188133,
+      "pct_60_mas": 24.89
+    },
+    {
+      "ano": 2037,
+      "pob_total": 8748390,
+      "primera_infancia_0_4": 342518,
+      "infancia_5_14": 730415,
+      "adolescencia_15_19": 426483,
+      "adultos_mayores_60_mas": 2228248,
+      "pct_60_mas": 25.47
+    },
+    {
+      "ano": 2038,
+      "pob_total": 8704119,
+      "primera_infancia_0_4": 333922,
+      "infancia_5_14": 715598,
+      "adolescencia_15_19": 415523,
+      "adultos_mayores_60_mas": 2265814,
+      "pct_60_mas": 26.03
+    },
+    {
+      "ano": 2039,
+      "pob_total": 8657948,
+      "primera_infancia_0_4": 325385,
+      "infancia_5_14": 700744,
+      "adolescencia_15_19": 406780,
+      "adultos_mayores_60_mas": 2301532,
+      "pct_60_mas": 26.58
+    },
+    {
+      "ano": 2040,
+      "pob_total": 8609423,
+      "primera_infancia_0_4": 316924,
+      "infancia_5_14": 685869,
+      "adolescencia_15_19": 399497,
+      "adultos_mayores_60_mas": 2336103,
+      "pct_60_mas": 27.13
+    }
+  ],
+  "por_alcaldia": [
+    {
+      "cve_mun": "002",
+      "alcaldia": "Azcapotzalco",
+      "crecimiento_60mas_2020_2040_pct": 0.0,
+      "serie": [
+        {
+          "ano": 2025,
+          "pob_total": 444246,
+          "adultos_mayores_60_mas": 90421,
+          "pct_60_mas": 20.35
+        },
+        {
+          "ano": 2030,
+          "pob_total": 448730,
+          "adultos_mayores_60_mas": 108236,
+          "pct_60_mas": 24.12
+        },
+        {
+          "ano": 2035,
+          "pob_total": 450168,
+          "adultos_mayores_60_mas": 126006,
+          "pct_60_mas": 27.99
+        },
+        {
+          "ano": 2040,
+          "pob_total": 449623,
+          "adultos_mayores_60_mas": 141525,
+          "pct_60_mas": 31.48
+        }
+      ]
+    },
+    {
+      "cve_mun": "003",
+      "alcaldia": "Coyoacán",
+      "crecimiento_60mas_2020_2040_pct": 0.0,
+      "serie": [
+        {
+          "ano": 2025,
+          "pob_total": 602223,
+          "adultos_mayores_60_mas": 141433,
+          "pct_60_mas": 23.49
+        },
+        {
+          "ano": 2030,
+          "pob_total": 583040,
+          "adultos_mayores_60_mas": 165172,
+          "pct_60_mas": 28.33
+        },
+        {
+          "ano": 2035,
+          "pob_total": 561292,
+          "adultos_mayores_60_mas": 187242,
+          "pct_60_mas": 33.36
+        },
+        {
+          "ano": 2040,
+          "pob_total": 538574,
+          "adultos_mayores_60_mas": 204654,
+          "pct_60_mas": 38.0
+        }
+      ]
+    },
+    {
+      "cve_mun": "004",
+      "alcaldia": "Cuajimalpa de Morelos",
+      "crecimiento_60mas_2020_2040_pct": 0.0,
+      "serie": [
+        {
+          "ano": 2025,
+          "pob_total": 226484,
+          "adultos_mayores_60_mas": 29386,
+          "pct_60_mas": 12.97
+        },
+        {
+          "ano": 2030,
+          "pob_total": 231402,
+          "adultos_mayores_60_mas": 35353,
+          "pct_60_mas": 15.28
+        },
+        {
+          "ano": 2035,
+          "pob_total": 234826,
+          "adultos_mayores_60_mas": 41307,
+          "pct_60_mas": 17.59
+        },
+        {
+          "ano": 2040,
+          "pob_total": 237349,
+          "adultos_mayores_60_mas": 46444,
+          "pct_60_mas": 19.57
+        }
+      ]
+    },
+    {
+      "cve_mun": "005",
+      "alcaldia": "Gustavo A. Madero",
+      "crecimiento_60mas_2020_2040_pct": 0.0,
+      "serie": [
+        {
+          "ano": 2025,
+          "pob_total": 1149481,
+          "adultos_mayores_60_mas": 221551,
+          "pct_60_mas": 19.27
+        },
+        {
+          "ano": 2030,
+          "pob_total": 1112523,
+          "adultos_mayores_60_mas": 254067,
+          "pct_60_mas": 22.84
+        },
+        {
+          "ano": 2035,
+          "pob_total": 1070682,
+          "adultos_mayores_60_mas": 284080,
+          "pct_60_mas": 26.53
+        },
+        {
+          "ano": 2040,
+          "pob_total": 1027004,
+          "adultos_mayores_60_mas": 307590,
+          "pct_60_mas": 29.95
+        }
+      ]
+    },
+    {
+      "cve_mun": "006",
+      "alcaldia": "Iztacalco",
+      "crecimiento_60mas_2020_2040_pct": 0.0,
+      "serie": [
+        {
+          "ano": 2025,
+          "pob_total": 399570,
+          "adultos_mayores_60_mas": 77134,
+          "pct_60_mas": 19.3
+        },
+        {
+          "ano": 2030,
+          "pob_total": 388889,
+          "adultos_mayores_60_mas": 88919,
+          "pct_60_mas": 22.86
+        },
+        {
+          "ano": 2035,
+          "pob_total": 376171,
+          "adultos_mayores_60_mas": 100074,
+          "pct_60_mas": 26.6
+        },
+        {
+          "ano": 2040,
+          "pob_total": 362412,
+          "adultos_mayores_60_mas": 109208,
+          "pct_60_mas": 30.13
+        }
+      ]
+    },
+    {
+      "cve_mun": "007",
+      "alcaldia": "Iztapalapa",
+      "crecimiento_60mas_2020_2040_pct": 0.0,
+      "serie": [
+        {
+          "ano": 2025,
+          "pob_total": 1800823,
+          "adultos_mayores_60_mas": 290427,
+          "pct_60_mas": 16.13
+        },
+        {
+          "ano": 2030,
+          "pob_total": 1745883,
+          "adultos_mayores_60_mas": 340397,
+          "pct_60_mas": 19.5
+        },
+        {
+          "ano": 2035,
+          "pob_total": 1683053,
+          "adultos_mayores_60_mas": 386936,
+          "pct_60_mas": 22.99
+        },
+        {
+          "ano": 2040,
+          "pob_total": 1617140,
+          "adultos_mayores_60_mas": 423000,
+          "pct_60_mas": 26.16
+        }
+      ]
+    },
+    {
+      "cve_mun": "008",
+      "alcaldia": "La Magdalena Contreras",
+      "crecimiento_60mas_2020_2040_pct": 0.0,
+      "serie": [
+        {
+          "ano": 2025,
+          "pob_total": 246866,
+          "adultos_mayores_60_mas": 41933,
+          "pct_60_mas": 16.99
+        },
+        {
+          "ano": 2030,
+          "pob_total": 242788,
+          "adultos_mayores_60_mas": 49003,
+          "pct_60_mas": 20.18
+        },
+        {
+          "ano": 2035,
+          "pob_total": 237213,
+          "adultos_mayores_60_mas": 55723,
+          "pct_60_mas": 23.49
+        },
+        {
+          "ano": 2040,
+          "pob_total": 230700,
+          "adultos_mayores_60_mas": 61204,
+          "pct_60_mas": 26.53
+        }
+      ]
+    },
+    {
+      "cve_mun": "009",
+      "alcaldia": "Milpa Alta",
+      "crecimiento_60mas_2020_2040_pct": 0.0,
+      "serie": [
+        {
+          "ano": 2025,
+          "pob_total": 159421,
+          "adultos_mayores_60_mas": 17620,
+          "pct_60_mas": 11.05
+        },
+        {
+          "ano": 2030,
+          "pob_total": 163442,
+          "adultos_mayores_60_mas": 20181,
+          "pct_60_mas": 12.35
+        },
+        {
+          "ano": 2035,
+          "pob_total": 166535,
+          "adultos_mayores_60_mas": 22575,
+          "pct_60_mas": 13.56
+        },
+        {
+          "ano": 2040,
+          "pob_total": 169227,
+          "adultos_mayores_60_mas": 24383,
+          "pct_60_mas": 14.41
+        }
+      ]
+    },
+    {
+      "cve_mun": "010",
+      "alcaldia": "Álvaro Obregón",
+      "crecimiento_60mas_2020_2040_pct": 0.0,
+      "serie": [
+        {
+          "ano": 2025,
+          "pob_total": 771231,
+          "adultos_mayores_60_mas": 136082,
+          "pct_60_mas": 17.64
+        },
+        {
+          "ano": 2030,
+          "pob_total": 773856,
+          "adultos_mayores_60_mas": 160088,
+          "pct_60_mas": 20.69
+        },
+        {
+          "ano": 2035,
+          "pob_total": 772121,
+          "adultos_mayores_60_mas": 183488,
+          "pct_60_mas": 23.76
+        },
+        {
+          "ano": 2040,
+          "pob_total": 768227,
+          "adultos_mayores_60_mas": 203091,
+          "pct_60_mas": 26.44
+        }
+      ]
+    },
+    {
+      "cve_mun": "011",
+      "alcaldia": "Tláhuac",
+      "crecimiento_60mas_2020_2040_pct": 0.0,
+      "serie": [
+        {
+          "ano": 2025,
+          "pob_total": 394188,
+          "adultos_mayores_60_mas": 50957,
+          "pct_60_mas": 12.93
+        },
+        {
+          "ano": 2030,
+          "pob_total": 389370,
+          "adultos_mayores_60_mas": 59201,
+          "pct_60_mas": 15.2
+        },
+        {
+          "ano": 2035,
+          "pob_total": 382255,
+          "adultos_mayores_60_mas": 66721,
+          "pct_60_mas": 17.45
+        },
+        {
+          "ano": 2040,
+          "pob_total": 373824,
+          "adultos_mayores_60_mas": 72130,
+          "pct_60_mas": 19.3
+        }
+      ]
+    },
+    {
+      "cve_mun": "012",
+      "alcaldia": "Tlalpan",
+      "crecimiento_60mas_2020_2040_pct": 0.0,
+      "serie": [
+        {
+          "ano": 2025,
+          "pob_total": 712863,
+          "adultos_mayores_60_mas": 125861,
+          "pct_60_mas": 17.66
+        },
+        {
+          "ano": 2030,
+          "pob_total": 715500,
+          "adultos_mayores_60_mas": 153275,
+          "pct_60_mas": 21.42
+        },
+        {
+          "ano": 2035,
+          "pob_total": 713410,
+          "adultos_mayores_60_mas": 180781,
+          "pct_60_mas": 25.34
+        },
+        {
+          "ano": 2040,
+          "pob_total": 708333,
+          "adultos_mayores_60_mas": 204814,
+          "pct_60_mas": 28.91
+        }
+      ]
+    },
+    {
+      "cve_mun": "013",
+      "alcaldia": "Xochimilco",
+      "crecimiento_60mas_2020_2040_pct": 0.0,
+      "serie": [
+        {
+          "ano": 2025,
+          "pob_total": 442569,
+          "adultos_mayores_60_mas": 67041,
+          "pct_60_mas": 15.15
+        },
+        {
+          "ano": 2030,
+          "pob_total": 435796,
+          "adultos_mayores_60_mas": 77818,
+          "pct_60_mas": 17.86
+        },
+        {
+          "ano": 2035,
+          "pob_total": 426300,
+          "adultos_mayores_60_mas": 87655,
+          "pct_60_mas": 20.56
+        },
+        {
+          "ano": 2040,
+          "pob_total": 415098,
+          "adultos_mayores_60_mas": 94751,
+          "pct_60_mas": 22.83
+        }
+      ]
+    },
+    {
+      "cve_mun": "014",
+      "alcaldia": "Benito Juárez",
+      "crecimiento_60mas_2020_2040_pct": 0.0,
+      "serie": [
+        {
+          "ano": 2025,
+          "pob_total": 444684,
+          "adultos_mayores_60_mas": 96125,
+          "pct_60_mas": 21.62
+        },
+        {
+          "ano": 2030,
+          "pob_total": 448897,
+          "adultos_mayores_60_mas": 108402,
+          "pct_60_mas": 24.15
+        },
+        {
+          "ano": 2035,
+          "pob_total": 450374,
+          "adultos_mayores_60_mas": 119950,
+          "pct_60_mas": 26.63
+        },
+        {
+          "ano": 2040,
+          "pob_total": 450350,
+          "adultos_mayores_60_mas": 128923,
+          "pct_60_mas": 28.63
+        }
+      ]
+    },
+    {
+      "cve_mun": "015",
+      "alcaldia": "Cuauhtémoc",
+      "crecimiento_60mas_2020_2040_pct": 0.0,
+      "serie": [
+        {
+          "ano": 2025,
+          "pob_total": 535550,
+          "adultos_mayores_60_mas": 95220,
+          "pct_60_mas": 17.78
+        },
+        {
+          "ano": 2030,
+          "pob_total": 518536,
+          "adultos_mayores_60_mas": 101947,
+          "pct_60_mas": 19.66
+        },
+        {
+          "ano": 2035,
+          "pob_total": 499245,
+          "adultos_mayores_60_mas": 106793,
+          "pct_60_mas": 21.39
+        },
+        {
+          "ano": 2040,
+          "pob_total": 479080,
+          "adultos_mayores_60_mas": 108015,
+          "pct_60_mas": 22.55
+        }
+      ]
+    },
+    {
+      "cve_mun": "016",
+      "alcaldia": "Miguel Hidalgo",
+      "crecimiento_60mas_2020_2040_pct": 0.0,
+      "serie": [
+        {
+          "ano": 2025,
+          "pob_total": 415716,
+          "adultos_mayores_60_mas": 76382,
+          "pct_60_mas": 18.37
+        },
+        {
+          "ano": 2030,
+          "pob_total": 408670,
+          "adultos_mayores_60_mas": 84223,
+          "pct_60_mas": 20.61
+        },
+        {
+          "ano": 2035,
+          "pob_total": 399186,
+          "adultos_mayores_60_mas": 90906,
+          "pct_60_mas": 22.77
+        },
+        {
+          "ano": 2040,
+          "pob_total": 388249,
+          "adultos_mayores_60_mas": 95050,
+          "pct_60_mas": 24.48
+        }
+      ]
+    },
+    {
+      "cve_mun": "017",
+      "alcaldia": "Venustiano Carranza",
+      "crecimiento_60mas_2020_2040_pct": 0.0,
+      "serie": [
+        {
+          "ano": 2025,
+          "pob_total": 437743,
+          "adultos_mayores_60_mas": 84754,
+          "pct_60_mas": 19.36
+        },
+        {
+          "ano": 2030,
+          "pob_total": 425383,
+          "adultos_mayores_60_mas": 95432,
+          "pct_60_mas": 22.43
+        },
+        {
+          "ano": 2035,
+          "pob_total": 410558,
+          "adultos_mayores_60_mas": 104819,
+          "pct_60_mas": 25.53
+        },
+        {
+          "ano": 2040,
+          "pob_total": 394233,
+          "adultos_mayores_60_mas": 111321,
+          "pct_60_mas": 28.24
+        }
+      ]
+    }
+  ],
+  "cpv2020_totales": [
+    {
+      "cve_mun": "002",
+      "POBTOT": 432205,
+      "POBFEM": 227068.0,
+      "POBMAS": 204720.0
+    },
+    {
+      "cve_mun": "003",
+      "POBTOT": 614447,
+      "POBFEM": 325045.0,
+      "POBMAS": 288903.0
+    },
+    {
+      "cve_mun": "004",
+      "POBTOT": 212735,
+      "POBFEM": 110914.0,
+      "POBMAS": 101593.0
+    },
+    {
+      "cve_mun": "005",
+      "POBTOT": 1173351,
+      "POBFEM": 608605.0,
+      "POBMAS": 563031.0
+    },
+    {
+      "cve_mun": "006",
+      "POBTOT": 404695,
+      "POBFEM": 212247.0,
+      "POBMAS": 192242.0
+    },
+    {
+      "cve_mun": "007",
+      "POBTOT": 1835486,
+      "POBFEM": 946907.0,
+      "POBMAS": 883393.0
+    },
+    {
+      "cve_mun": "008",
+      "POBTOT": 246428,
+      "POBFEM": 128517.0,
+      "POBMAS": 117381.0
+    },
+    {
+      "cve_mun": "009",
+      "POBTOT": 128710,
+      "POBFEM": 66174.0,
+      "POBMAS": 62335.0
+    },
+    {
+      "cve_mun": "010",
+      "POBTOT": 759003,
+      "POBFEM": 397675.0,
+      "POBMAS": 360550.0
+    },
+    {
+      "cve_mun": "011",
+      "POBTOT": 385321,
+      "POBFEM": 198462.0,
+      "POBMAS": 186395.0
+    },
+    {
+      "cve_mun": "012",
+      "POBTOT": 685559,
+      "POBFEM": 356991.0,
+      "POBMAS": 325459.0
+    },
+    {
+      "cve_mun": "013",
+      "POBTOT": 429481,
+      "POBFEM": 220105.0,
+      "POBMAS": 208838.0
+    },
+    {
+      "cve_mun": "014",
+      "POBTOT": 434153,
+      "POBFEM": 231837.0,
+      "POBMAS": 201938.0
+    },
+    {
+      "cve_mun": "015",
+      "POBTOT": 545842,
+      "POBFEM": 283422.0,
+      "POBMAS": 259290.0
+    },
+    {
+      "cve_mun": "016",
+      "POBTOT": 414470,
+      "POBFEM": 218556.0,
+      "POBMAS": 194900.0
+    },
+    {
+      "cve_mun": "017",
+      "POBTOT": 443704,
+      "POBFEM": 233226.0,
+      "POBMAS": 209747.0
+    }
+  ]
+}

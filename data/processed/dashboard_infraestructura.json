@@ -1,0 +1,301 @@
+{
+  "meta": {
+    "fuentes": [
+      "DENUE 2026 CDMX (Oferta de Cuidados, excluyendo 'Otro / Excluir')",
+      "CLUES Recursos de Salud 2025",
+      "PILARES CDMX",
+      "Infraestructura Social CDMX"
+    ],
+    "nivel": "alcaldia"
+  },
+  "por_alcaldia": [
+    {
+      "cve_mun": "002",
+      "alcaldia": "Azcapotzalco",
+      "denue_unidades_cuidado": 1176,
+      "denue_desglose": {
+        "salud_general": 1002,
+        "cuidado_infantil": 139,
+        "centro_dif": 18,
+        "rehabilitacion_discapacidad": 13,
+        "cuidado_adulto_mayor": 4
+      },
+      "clues_unidades_salud": 42,
+      "clues_con_hospitalizacion": 8,
+      "clues_con_rehabilitacion": 3,
+      "pilares_total": 15,
+      "infraestructura_social_total": 17,
+      "total_escudo_cuidados": 1250
+    },
+    {
+      "cve_mun": "003",
+      "alcaldia": "Coyoacán",
+      "denue_unidades_cuidado": 1997,
+      "denue_desglose": {
+        "salud_general": 1687,
+        "cuidado_infantil": 197,
+        "centro_dif": 54,
+        "rehabilitacion_discapacidad": 37,
+        "cuidado_adulto_mayor": 22
+      },
+      "clues_unidades_salud": 56,
+      "clues_con_hospitalizacion": 6,
+      "clues_con_rehabilitacion": 6,
+      "pilares_total": 14,
+      "infraestructura_social_total": 15,
+      "total_escudo_cuidados": 2082
+    },
+    {
+      "cve_mun": "004",
+      "alcaldia": "Cuajimalpa de Morelos",
+      "denue_unidades_cuidado": 629,
+      "denue_desglose": {
+        "salud_general": 513,
+        "cuidado_infantil": 93,
+        "centro_dif": 10,
+        "rehabilitacion_discapacidad": 8,
+        "cuidado_adulto_mayor": 5
+      },
+      "clues_unidades_salud": 20,
+      "clues_con_hospitalizacion": 1,
+      "clues_con_rehabilitacion": 1,
+      "pilares_total": 5,
+      "infraestructura_social_total": 14,
+      "total_escudo_cuidados": 668
+    },
+    {
+      "cve_mun": "005",
+      "alcaldia": "Gustavo A. Madero",
+      "denue_unidades_cuidado": 3619,
+      "denue_desglose": {
+        "salud_general": 3159,
+        "cuidado_infantil": 335,
+        "centro_dif": 57,
+        "rehabilitacion_discapacidad": 44,
+        "cuidado_adulto_mayor": 24
+      },
+      "clues_unidades_salud": 105,
+      "clues_con_hospitalizacion": 15,
+      "clues_con_rehabilitacion": 6,
+      "pilares_total": 49,
+      "infraestructura_social_total": 50,
+      "total_escudo_cuidados": 3823
+    },
+    {
+      "cve_mun": "006",
+      "alcaldia": "Iztacalco",
+      "denue_unidades_cuidado": 1128,
+      "denue_desglose": {
+        "salud_general": 979,
+        "cuidado_infantil": 122,
+        "centro_dif": 11,
+        "rehabilitacion_discapacidad": 10,
+        "cuidado_adulto_mayor": 6
+      },
+      "clues_unidades_salud": 20,
+      "clues_con_hospitalizacion": 3,
+      "clues_con_rehabilitacion": 2,
+      "pilares_total": 11,
+      "infraestructura_social_total": 24,
+      "total_escudo_cuidados": 1183
+    },
+    {
+      "cve_mun": "007",
+      "alcaldia": "Iztapalapa",
+      "denue_unidades_cuidado": 6023,
+      "denue_desglose": {
+        "salud_general": 5364,
+        "cuidado_infantil": 508,
+        "centro_dif": 62,
+        "rehabilitacion_discapacidad": 52,
+        "cuidado_adulto_mayor": 37
+      },
+      "clues_unidades_salud": 100,
+      "clues_con_hospitalizacion": 12,
+      "clues_con_rehabilitacion": 8,
+      "pilares_total": 59,
+      "infraestructura_social_total": 77,
+      "total_escudo_cuidados": 6259
+    },
+    {
+      "cve_mun": "008",
+      "alcaldia": "La Magdalena Contreras",
+      "denue_unidades_cuidado": 680,
+      "denue_desglose": {
+        "salud_general": 572,
+        "cuidado_infantil": 85,
+        "centro_dif": 5,
+        "rehabilitacion_discapacidad": 9,
+        "cuidado_adulto_mayor": 9
+      },
+      "clues_unidades_salud": 27,
+      "clues_con_hospitalizacion": 1,
+      "clues_con_rehabilitacion": 1,
+      "pilares_total": 9,
+      "infraestructura_social_total": 18,
+      "total_escudo_cuidados": 734
+    },
+    {
+      "cve_mun": "009",
+      "alcaldia": "Milpa Alta",
+      "denue_unidades_cuidado": 442,
+      "denue_desglose": {
+        "salud_general": 371,
+        "cuidado_infantil": 49,
+        "centro_dif": 11,
+        "rehabilitacion_discapacidad": 5,
+        "cuidado_adulto_mayor": 6
+      },
+      "clues_unidades_salud": 18,
+      "clues_con_hospitalizacion": 1,
+      "clues_con_rehabilitacion": 0,
+      "pilares_total": 10,
+      "infraestructura_social_total": 27,
+      "total_escudo_cuidados": 497
+    },
+    {
+      "cve_mun": "010",
+      "alcaldia": "Álvaro Obregón",
+      "denue_unidades_cuidado": 1810,
+      "denue_desglose": {
+        "salud_general": 1472,
+        "cuidado_infantil": 236,
+        "centro_dif": 24,
+        "rehabilitacion_discapacidad": 57,
+        "cuidado_adulto_mayor": 21
+      },
+      "clues_unidades_salud": 53,
+      "clues_con_hospitalizacion": 5,
+      "clues_con_rehabilitacion": 4,
+      "pilares_total": 27,
+      "infraestructura_social_total": 31,
+      "total_escudo_cuidados": 1921
+    },
+    {
+      "cve_mun": "011",
+      "alcaldia": "Tláhuac",
+      "denue_unidades_cuidado": 1253,
+      "denue_desglose": {
+        "salud_general": 1090,
+        "cuidado_infantil": 117,
+        "centro_dif": 21,
+        "rehabilitacion_discapacidad": 15,
+        "cuidado_adulto_mayor": 10
+      },
+      "clues_unidades_salud": 25,
+      "clues_con_hospitalizacion": 4,
+      "clues_con_rehabilitacion": 0,
+      "pilares_total": 18,
+      "infraestructura_social_total": 37,
+      "total_escudo_cuidados": 1333
+    },
+    {
+      "cve_mun": "012",
+      "alcaldia": "Tlalpan",
+      "denue_unidades_cuidado": 1987,
+      "denue_desglose": {
+        "salud_general": 1684,
+        "cuidado_infantil": 229,
+        "centro_dif": 16,
+        "rehabilitacion_discapacidad": 37,
+        "cuidado_adulto_mayor": 21
+      },
+      "clues_unidades_salud": 69,
+      "clues_con_hospitalizacion": 16,
+      "clues_con_rehabilitacion": 14,
+      "pilares_total": 21,
+      "infraestructura_social_total": 46,
+      "total_escudo_cuidados": 2123
+    },
+    {
+      "cve_mun": "013",
+      "alcaldia": "Xochimilco",
+      "denue_unidades_cuidado": 1103,
+      "denue_desglose": {
+        "salud_general": 962,
+        "cuidado_infantil": 101,
+        "centro_dif": 5,
+        "rehabilitacion_discapacidad": 16,
+        "cuidado_adulto_mayor": 19
+      },
+      "clues_unidades_salud": 27,
+      "clues_con_hospitalizacion": 3,
+      "clues_con_rehabilitacion": 2,
+      "pilares_total": 19,
+      "infraestructura_social_total": 47,
+      "total_escudo_cuidados": 1196
+    },
+    {
+      "cve_mun": "014",
+      "alcaldia": "Benito Juárez",
+      "denue_unidades_cuidado": 1634,
+      "denue_desglose": {
+        "salud_general": 1374,
+        "cuidado_infantil": 152,
+        "centro_dif": 64,
+        "rehabilitacion_discapacidad": 26,
+        "cuidado_adulto_mayor": 18
+      },
+      "clues_unidades_salud": 52,
+      "clues_con_hospitalizacion": 6,
+      "clues_con_rehabilitacion": 2,
+      "pilares_total": 4,
+      "infraestructura_social_total": 9,
+      "total_escudo_cuidados": 1699
+    },
+    {
+      "cve_mun": "015",
+      "alcaldia": "Cuauhtémoc",
+      "denue_unidades_cuidado": 2213,
+      "denue_desglose": {
+        "salud_general": 1901,
+        "cuidado_infantil": 182,
+        "centro_dif": 101,
+        "rehabilitacion_discapacidad": 22,
+        "cuidado_adulto_mayor": 7
+      },
+      "clues_unidades_salud": 129,
+      "clues_con_hospitalizacion": 12,
+      "clues_con_rehabilitacion": 6,
+      "pilares_total": 16,
+      "infraestructura_social_total": 20,
+      "total_escudo_cuidados": 2378
+    },
+    {
+      "cve_mun": "016",
+      "alcaldia": "Miguel Hidalgo",
+      "denue_unidades_cuidado": 1379,
+      "denue_desglose": {
+        "salud_general": 1139,
+        "cuidado_infantil": 156,
+        "centro_dif": 49,
+        "rehabilitacion_discapacidad": 24,
+        "cuidado_adulto_mayor": 11
+      },
+      "clues_unidades_salud": 52,
+      "clues_con_hospitalizacion": 10,
+      "clues_con_rehabilitacion": 6,
+      "pilares_total": 6,
+      "infraestructura_social_total": 11,
+      "total_escudo_cuidados": 1448
+    },
+    {
+      "cve_mun": "017",
+      "alcaldia": "Venustiano Carranza",
+      "denue_unidades_cuidado": 1441,
+      "denue_desglose": {
+        "salud_general": 1256,
+        "cuidado_infantil": 135,
+        "centro_dif": 25,
+        "rehabilitacion_discapacidad": 15,
+        "cuidado_adulto_mayor": 10
+      },
+      "clues_unidades_salud": 46,
+      "clues_con_hospitalizacion": 4,
+      "clues_con_rehabilitacion": 1,
+      "pilares_total": 13,
+      "infraestructura_social_total": 21,
+      "total_escudo_cuidados": 1521
+    }
+  ]
+}

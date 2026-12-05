@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "fuentes": [
+      "INEGI ENADID 2023",
+      "INEGI ENUT 2024"
+    ],
+    "nota_metodologica": "Indicadores calculados a nivel entidad CDMX usando factores de expansión."
+  },
+  "enadid_2023": {
+    "nivel": "entidad_cdmx",
+    "factor_expansion": "FAC_HOG",
+    "poblacion_total_expandida": 9350594,
+    "poblacion_60ymas_expandida": 2125219,
+    "poblacion_60ymas_con_discapacidad": 285544,
+    "pct_discapacidad_en_60ymas": 13.44,
+    "poblacion_60ymas_con_limitacion": 619176,
+    "pct_limitacion_en_60ymas": 29.13,
+    "distribucion_60ymas_sexo": {
+      "mujeres": 1214667,
+      "hombres": 910552
+    },
+    "demanda_por_grupo": {
+      "primera_infancia_0a2": 189337,
+      "preescolar_3a5": 246054,
+      "escolar_6a11": 555586,
+      "adultos_mayores_60ymas": 2125219,
+      "adultos_mayores_65ymas": 1487071
+    }
+  },
+  "enut_2024": {
+    "nivel": "entidad_cdmx",
+    "factor_expansion": "fac_per",
+    "horas_semanales_promedio": {
+      "total": {
+        "trab_no_rem_hog": 19.02,
+        "trab_no_rem_cuid_hog": 6.32,
+        "cuid_int_60mas_con_cp": 1.63,
+        "cuid_esp_disc_enf": 0.21,
+        "activ_merc": 31.98
+      },
+      "hombres": {
+        "trab_no_rem_hog": 12.96,
+        "trab_no_rem_cuid_hog": 4.87,
+        "cuid_int_60mas_con_cp": 1.6,
+        "cuid_esp_disc_enf": 0.18,
+        "activ_merc": 39.58
+      },
+      "mujeres": {
+        "trab_no_rem_hog": 24.17,
+        "trab_no_rem_cuid_hog": 7.56,
+        "cuid_int_60mas_con_cp": 1.67,
+        "cuid_esp_disc_enf": 0.23,
+        "activ_merc": 25.51
+      }
+    }
+  }
+}

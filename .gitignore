@@ -1,0 +1,15 @@
+cat << 'EOF' > .gitignore
+node_modules/
+frontend/dist/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.local
+data/*
+!data/processed/
+data/processed/*
+!data/processed/observatorio_final.geojson
+!data/processed/dashboard_*.json
+EOF
