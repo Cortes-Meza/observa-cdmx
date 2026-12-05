@@ -23,9 +23,10 @@ import {
 
 const ENV_API = (
   import.meta as ImportMeta & { env?: Record<string, string | undefined> }
-).env?.VITE_API_URL;
-const API_ROOT = (ENV_API || "http://127.0.0.1:8000").replace(/\/+$/, "");
-const API_BASE = `${API_ROOT}/api/v1/observatorio`;
+).env?.VITE_API_URL?.trim();
+const DASHBOARD_RESUMEN_URL = ENV_API
+  ? `${ENV_API.replace(/\/+$/, "")}/api/v1/observatorio/dashboard/resumen`
+  : "/data/dashboard_resumen.json";
 
 // Paleta oficial OBSERVA
 const PALETTE = {
@@ -279,11 +280,14 @@ function StateIndicator({
   if (scope !== "estatal") return null;
   return (
     <span
-      className="inline-flex items-center gap-1.5 rounded-full border border-[#efb65c]/65 bg-[#fdf5e6] px-2 py-0.5 text-[10px] font-semibold text-[#7c5312]"
+      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#efb65c]/65 bg-[#fdf5e6] px-1.5 py-0.5 text-[9px] font-semibold text-[#7c5312] sm:gap-1.5 sm:px-2 sm:text-[10px]"
       title="Indicador representativo a nivel entidad Ciudad de México; no varía al filtrar por alcaldía."
     >
       <span className="h-1.5 w-1.5 rounded-full bg-[#d99422]" />
-      {selectedAlcaldiaLabel ? "Dato estatal CDMX (sin filtro local)" : "Dato estatal CDMX"}
+      <span className="sm:hidden">CDMX</span>
+      <span className="hidden sm:inline">
+        {selectedAlcaldiaLabel ? "Dato estatal CDMX (sin filtro local)" : "Dato estatal CDMX"}
+      </span>
     </span>
   );
 }
@@ -321,23 +325,23 @@ function KpiCard({
 
   return (
     <article
-      className={`flex flex-col justify-between rounded-2xl border border-l-4 px-4 py-3.5 shadow-[0_4px_18px_rgba(23,61,45,.04)] ${bgTone} ${accentBar}`}
+      className={`flex flex-col justify-between rounded-2xl border border-l-4 px-3 py-3 shadow-[0_4px_18px_rgba(23,61,45,.04)] sm:px-4 sm:py-3.5 ${bgTone} ${accentBar}`}
     >
-      <div className="flex items-start justify-between gap-2">
-        <p className="text-[11px] font-bold uppercase tracking-[.06em] text-[#5c7065]">
+      <div className="flex items-start justify-between gap-1.5 sm:gap-2">
+        <p className="text-[10px] font-bold uppercase leading-tight tracking-[.05em] text-[#5c7065] sm:text-[11px] sm:tracking-[.06em]">
           {title}
         </p>
         <StateIndicator scope={scope} selectedAlcaldiaLabel={selectedAlcaldiaLabel} />
       </div>
 
       <div className="mt-2">
-        <p className="font-display text-[30px] font-semibold leading-none tracking-tight text-[#173d2d]">
+        <p className="break-words font-display text-[22px] font-semibold leading-none tracking-tight text-[#173d2d] sm:text-[30px]">
           {value}
         </p>
-        <p className="mt-1.5 text-xs leading-4 text-[#5e7167]">{subtitle}</p>
+        <p className="mt-1.5 text-[11px] leading-4 text-[#5e7167] sm:text-xs">{subtitle}</p>
       </div>
 
-      <p className="mt-2.5 text-[10px] font-medium text-[#819389]">{source}</p>
+      <p className="mt-2 text-[9px] font-medium text-[#819389] sm:mt-2.5 sm:text-[10px]">{source}</p>
     </article>
   );
 }
@@ -368,29 +372,31 @@ function ChartCard({
 
   return (
     <section
-      className={`flex flex-col rounded-2xl border p-5 shadow-[0_6px_24px_rgba(23,61,45,.04)] ${wrapperClass}`}
+      className={`flex min-w-0 flex-col rounded-2xl border p-3.5 shadow-[0_6px_24px_rgba(23,61,45,.04)] sm:p-5 ${wrapperClass}`}
     >
-      <div className="mb-3.5 flex flex-col justify-between gap-2 border-b border-[#edf1ed] pb-3 sm:flex-row sm:items-start">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-display text-[17px] font-semibold leading-snug text-[#173d2d]">
+      <div className="mb-3 flex flex-col justify-between gap-2 border-b border-[#edf1ed] pb-2.5 sm:mb-3.5 sm:flex-row sm:items-start sm:pb-3">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <h3 className="font-display text-[15px] font-semibold leading-snug text-[#173d2d] sm:text-[17px]">
               {title}
             </h3>
             <StateIndicator scope={scope} selectedAlcaldiaLabel={selectedAlcaldiaLabel} />
           </div>
-          <p className="mt-0.5 text-xs leading-5 text-[#61756a]">{takeaway}</p>
+          <p className="mt-0.5 text-[11px] leading-4 text-[#61756a] sm:text-xs sm:leading-5">
+            {takeaway}
+          </p>
         </div>
 
         {highlight && (
-          <span className="shrink-0 self-start rounded-xl border border-[#dce3dc] bg-[#f7f8f5] px-3 py-1.5 text-xs font-bold text-[#173d2d]">
+          <span className="shrink-0 self-start rounded-xl border border-[#dce3dc] bg-[#f7f8f5] px-2.5 py-1 text-[11px] font-bold text-[#173d2d] sm:px-3 sm:py-1.5 sm:text-xs">
             {highlight}
           </span>
         )}
       </div>
 
-      <div className="flex-1">{children}</div>
+      <div className="min-w-0 flex-1">{children}</div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#edf1ed] pt-2 text-[10px] text-[#7c8e84]">
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1.5 border-t border-[#edf1ed] pt-2 text-[9px] text-[#7c8e84] sm:mt-3 sm:gap-2 sm:text-[10px]">
         <span>Fuente: {source}</span>
         {footnote && <span>{footnote}</span>}
       </div>
@@ -407,6 +413,27 @@ const TOOLTIP_STYLE = {
   color: "#173d2d",
 };
 
+function ScrollableChart({
+  heightClass = "h-[270px] sm:h-[310px]",
+  minWidthClass = "min-w-[560px] sm:min-w-0",
+  children,
+}: {
+  heightClass?: string;
+  minWidthClass?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="min-w-0 w-full">
+      <p className="mb-1.5 flex items-center justify-end text-[10px] font-semibold text-[#7a8d83] sm:hidden">
+        Desliza horizontalmente para ver las 16 alcaldías →
+      </p>
+      <div className="w-full overflow-x-auto pb-1 sm:overflow-visible sm:pb-0">
+        <div className={`${heightClass} ${minWidthClass} w-full`}>{children}</div>
+      </div>
+    </div>
+  );
+}
+
 export default function AnalyticsDashboard({
   geoData,
   alcaldiasMap,
@@ -418,6 +445,16 @@ export default function AnalyticsDashboard({
   const [resumen, setResumen] = useState<DashboardResumenResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [isMobile, setIsMobile] = useState<boolean>(() =>
+  typeof window !== "undefined" ? window.matchMedia("(max-width: 639px)").matches : false,
+);
+
+useEffect(() => {
+  const mq = window.matchMedia("(max-width: 639px)");
+  const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}, []);
 
   const excludedSet = useMemo(() => {
     if (!excludedAgebs) return new Set<string>();
@@ -429,7 +466,7 @@ export default function AnalyticsDashboard({
     setError(null);
     try {
       const { data } = await axios.get<DashboardResumenResponse>(
-        `${API_BASE}/dashboard/resumen`,
+        DASHBOARD_RESUMEN_URL,
       );
       setResumen(data);
     } catch (err) {
@@ -863,27 +900,27 @@ export default function AnalyticsDashboard({
     const enutChart = enut
       ? [
           {
-            rubro: "Trabajo doméstico no rem.",
+            rubro: isMobile ? "Doméstico no rem." : "Trabajo doméstico no rem.",
             Mujeres: enut.horas_semanales_promedio.mujeres.trab_no_rem_hog,
             Hombres: enut.horas_semanales_promedio.hombres.trab_no_rem_hog,
           },
           {
-            rubro: "Cuidados en el hogar",
+            rubro: isMobile ? "Cuidados hogar" : "Cuidados en el hogar",
             Mujeres: enut.horas_semanales_promedio.mujeres.trab_no_rem_cuid_hog,
             Hombres: enut.horas_semanales_promedio.hombres.trab_no_rem_cuid_hog,
           },
           {
-            rubro: "Cuidado a mayores 60+",
+            rubro: isMobile ? "Mayores 60+" : "Cuidado a mayores 60+",
             Mujeres: enut.horas_semanales_promedio.mujeres.cuid_int_60mas_con_cp,
             Hombres: enut.horas_semanales_promedio.hombres.cuid_int_60mas_con_cp,
           },
           {
-            rubro: "Cuidado por discapacidad",
+            rubro: isMobile ? "Discapacidad" : "Cuidado por discapacidad",
             Mujeres: enut.horas_semanales_promedio.mujeres.cuid_esp_disc_enf,
             Hombres: enut.horas_semanales_promedio.hombres.cuid_esp_disc_enf,
           },
           {
-            rubro: "Trabajo remunerado",
+            rubro: isMobile ? "Remunerado" : "Trabajo remunerado",
             Mujeres: enut.horas_semanales_promedio.mujeres.activ_merc,
             Hombres: enut.horas_semanales_promedio.hombres.activ_merc,
           },
@@ -902,27 +939,27 @@ export default function AnalyticsDashboard({
     const demandaGrupos = enadid
       ? [
           {
-            grupo: "Personas mayores 60+",
+            grupo: isMobile ? "Mayores 60+" : "Personas mayores 60+",
             personas: enadid.demanda_por_grupo.adultos_mayores_60ymas,
             color: PALETTE.coral,
           },
           {
-            grupo: "Personas mayores 65+",
+            grupo: isMobile ? "Mayores 65+" : "Personas mayores 65+",
             personas: enadid.demanda_por_grupo.adultos_mayores_65ymas,
             color: PALETTE.amber,
           },
           {
-            grupo: "Escolar (6 a 11 años)",
+            grupo: isMobile ? "Escolar (6–11)" : "Escolar (6 a 11 años)",
             personas: enadid.demanda_por_grupo.escolar_6a11,
             color: PALETTE.forest,
           },
           {
-            grupo: "Preescolar (3 a 5 años)",
+            grupo: isMobile ? "Preescolar (3–5)" : "Preescolar (3 a 5 años)",
             personas: enadid.demanda_por_grupo.preescolar_3a5,
             color: PALETTE.emerald,
           },
           {
-            grupo: "Primera infancia (0 a 2)",
+            grupo: isMobile ? "Infancia (0–2)" : "Primera infancia (0 a 2)",
             personas: enadid.demanda_por_grupo.primera_infancia_0a2,
             color: PALETTE.sage,
           },
@@ -930,7 +967,7 @@ export default function AnalyticsDashboard({
       : [];
 
     return { enadid, enut, enutChart, brechaDomestico, demandaGrupos };
-  }, [resumen]);
+  }, [resumen, isMobile]);
 
   // 5. Economía y Pobreza
   const economiaData = useMemo(() => {
@@ -957,12 +994,12 @@ export default function AnalyticsDashboard({
     const perfilCarencias = cdmx
       ? [
           {
-            indicador: "Sin seguridad social",
+            indicador: isMobile ? "Sin seg. social" : "Sin seguridad social",
             CDMX: cdmx.carencia_seguridad_social_pct_2020,
             Alcaldia: selectedConeval?.carencia_seguridad_social_pct_2020 ?? null,
           },
           {
-            indicador: "Ingreso insuficiente",
+            indicador: isMobile ? "Ingreso bajo" : "Ingreso insuficiente",
             CDMX: cdmx.ingreso_inferior_lpi_pct_2020,
             Alcaldia: selectedConeval?.ingreso_inferior_lpi_pct_2020 ?? null,
           },
@@ -972,12 +1009,12 @@ export default function AnalyticsDashboard({
             Alcaldia: selectedConeval?.pobreza_pct_2020 ?? null,
           },
           {
-            indicador: "Sin servicios de salud",
+            indicador: isMobile ? "Sin salud" : "Sin servicios de salud",
             CDMX: cdmx.carencia_salud_pct_2020,
             Alcaldia: selectedConeval?.carencia_salud_pct_2020 ?? null,
           },
           {
-            indicador: "Carencia alimentaria",
+            indicador: isMobile ? "Alimentación" : "Carencia alimentaria",
             CDMX: cdmx.carencia_alimentacion_pct_2020,
             Alcaldia: selectedConeval?.carencia_alimentacion_pct_2020 ?? null,
           },
@@ -1032,7 +1069,7 @@ export default function AnalyticsDashboard({
       enoeComparativa,
       brechaIngresoPct,
     };
-  }, [resumen, selectedMun]);
+  }, [resumen, selectedMun, isMobile]);
 
   const tabs: { id: TabKey; num: string; label: string }[] = [
     { id: "panoramica", num: "01", label: "Panorámica de Riesgo" },
@@ -1045,30 +1082,31 @@ export default function AnalyticsDashboard({
     <div className="fixed inset-0 z-10 overflow-y-auto bg-[#f7f8f5] pb-12 pt-[82px] text-[#14271f]">
       <div className="mx-auto w-full max-w-[1640px] px-4 sm:px-6 xl:px-8">
         {/* ENCABEZADO COMPACTO Y BARRA DE NAVEGACIÓN */}
-        <section className="rounded-2xl border border-[#dce3dc] bg-white px-5 py-4 shadow-[0_6px_24px_rgba(23,61,45,.045)]">
+        <section className="rounded-2xl border border-[#dce3dc] bg-white px-3.5 py-3.5 shadow-[0_6px_24px_rgba(23,61,45,.045)] sm:px-5 sm:py-4">
           <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="font-display text-xl font-semibold tracking-tight text-[#173d2d] sm:text-2xl">
+                <h1 className="font-display text-lg font-semibold tracking-tight text-[#173d2d] sm:text-2xl">
                   Tablero de Indicadores · CDMX
                 </h1>
                 {selectedAlcaldiaName && (
-                  <span className="rounded-full bg-[#173d2d] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                  <span className="rounded-full bg-[#173d2d] px-2.5 py-0.5 text-[10px] font-bold text-white sm:text-[11px]">
                     {selectedAlcaldiaName}
                   </span>
                 )}
               </div>
-              <p className="mt-0.5 text-xs text-[#61756a]">
+              <p className="mt-0.5 text-[11px] leading-4 text-[#61756a] sm:text-xs">
                 Diagnóstico territorial de envejecimiento, cuidados y vulnerabilidad con 10 fuentes oficiales.
               </p>
             </div>
-
-            <div className="flex flex-wrap items-center gap-2">
+              
+            {/* En móvil: selector arriba a ancho completo + botones en fila balanceada */}
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
               <select
                 aria-label="Filtrar por alcaldía"
                 value={selectedMun}
                 onChange={(e) => setSelectedMun(e.target.value)}
-                className="h-9 min-w-[215px] rounded-xl border border-[#cfd9d1] bg-[#f7f8f5] px-3 text-xs font-semibold text-[#173d2d] outline-none transition focus:border-[#2d7457] focus:bg-white"
+                className="col-span-2 h-10 w-full rounded-xl border border-[#cfd9d1] bg-[#f7f8f5] px-3 text-xs font-semibold text-[#173d2d] outline-none transition focus:border-[#2d7457] focus:bg-white sm:h-9 sm:w-auto sm:min-w-[215px]"
               >
                 <option value="ALL">Todas las alcaldías (16 · CDMX)</option>
                 {sortedAlcaldiaOptions.map(([cve, name]) => (
@@ -1077,7 +1115,7 @@ export default function AnalyticsDashboard({
                   </option>
                 ))}
               </select>
-
+              
               {selectedMun !== "ALL" && (
                 <button
                   type="button"
@@ -1091,7 +1129,9 @@ export default function AnalyticsDashboard({
               <button
                 type="button"
                 onClick={onSwitchToMap}
-                className="inline-flex h-9 items-center gap-2 rounded-xl bg-[#173d2d] px-3.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#235440]"
+                className={`inline-flex h-9 items-center justify-center gap-2 rounded-xl bg-[#173d2d] px-3.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#235440] ${
+                  selectedMun === "ALL" ? "col-span-2 sm:col-span-1" : ""
+                }`}
               >
                 <svg
                   width={14}
@@ -1111,10 +1151,11 @@ export default function AnalyticsDashboard({
               </button>
             </div>
           </div>
-
-          <div className="mt-3.5 flex flex-col justify-between gap-2.5 border-t border-[#edf1ed] pt-3 lg:flex-row lg:items-center">
+              
+          {/* Carrusel de pestañas deslizable en móvil, fila normal en PC */}
+          <div className="mt-3 flex flex-col justify-between gap-2 border-t border-[#edf1ed] pt-3 lg:mt-3.5 lg:flex-row lg:items-center">
             <nav
-              className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
+              className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
               aria-label="Dimensiones del tablero"
             >
               {tabs.map((tab) => {
@@ -1124,7 +1165,7 @@ export default function AnalyticsDashboard({
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
-                    className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
+                    className={`inline-flex shrink-0 snap-start items-center gap-1.5 whitespace-nowrap rounded-xl border px-3 py-2 text-[11px] font-bold transition sm:gap-2 sm:px-3.5 sm:text-xs ${
                       isActive
                         ? "border-[#173d2d] bg-[#173d2d] text-white shadow-sm"
                         : "border-[#dce3dc] bg-[#f7f8f5] text-[#173d2d] hover:border-[#58a77f] hover:bg-white"
@@ -1132,9 +1173,7 @@ export default function AnalyticsDashboard({
                   >
                     <span
                       className={`rounded-md px-1.5 py-0.5 font-display text-[10px] ${
-                        isActive
-                          ? "bg-[#ed795f] text-white"
-                          : "bg-[#e5eee8] text-[#2d7457]"
+                        isActive ? "bg-[#ed795f] text-white" : "bg-[#e5eee8] text-[#2d7457]"
                       }`}
                     >
                       {tab.num}
@@ -1144,8 +1183,8 @@ export default function AnalyticsDashboard({
                 );
               })}
             </nav>
-
-            <p className="flex items-center gap-1.5 text-[11px] text-[#6d7e74]">
+            
+            <p className="flex items-center gap-1.5 text-[10px] text-[#6d7e74] sm:text-[11px]">
               <span className="h-2 w-2 shrink-0 rounded-full bg-[#efb65c]" />
               Las tarjetas en tono crema corresponden a encuestas estatales CDMX.
             </p>
@@ -1168,7 +1207,7 @@ export default function AnalyticsDashboard({
 
         {/* CARGA */}
         {loading && !resumen && activeTab !== "panoramica" && (
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-5 grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
             {[1, 2, 3, 4].map((i) => (
               <div
                 key={i}
@@ -1189,7 +1228,7 @@ export default function AnalyticsDashboard({
               </div>
             ) : (
               <>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
                   <KpiCard
                     title={selectedAlcaldiaName ? `Zonas en ${selectedAlcaldiaName}` : "Zonas habitacionales"}
                     value={fmtInt(geoAgg.scoped.agebs)}
@@ -1230,7 +1269,7 @@ export default function AnalyticsDashboard({
 
                 {/* FILA 1: DONUT + RANKING ALCALDÍAS */}
                 <div className="grid gap-5 lg:grid-cols-12">
-                  <div className="lg:col-span-5">
+                  <div className="min-w-0 lg:col-span-5">
                     <ChartCard
                       title="Distribución por nivel de riesgo"
                       takeaway="Segmentación territorial para priorizar prevención del desplazamiento."
@@ -1240,7 +1279,7 @@ export default function AnalyticsDashboard({
                       footnote="Clasificación estadística K-Means consolidada a 4 niveles."
                     >
                       <div className="grid items-center gap-4 sm:grid-cols-12">
-                        <div className="h-[260px] w-full sm:col-span-6">
+                        <div className="h-[205px] w-full sm:col-span-6 sm:h-[260px]">
                           <ResponsiveContainer width="100%" height="100%">
                             <PieChart>
                               <Pie
@@ -1249,8 +1288,8 @@ export default function AnalyticsDashboard({
                                 nameKey="name"
                                 cx="50%"
                                 cy="50%"
-                                innerRadius={58}
-                                outerRadius={96}
+                                innerRadius={isMobile ? 46 : 58}
+                                outerRadius={isMobile ? 76 : 96}
                                 paddingAngle={2}
                               >
                                 {geoAgg.clusterDonut.map((entry) => (
@@ -1268,7 +1307,7 @@ export default function AnalyticsDashboard({
                           </ResponsiveContainer>
                         </div>
 
-                        <div className="space-y-2 sm:col-span-6">
+                        <div className="grid grid-cols-2 gap-2 sm:col-span-6 sm:grid-cols-1">
                           {geoAgg.clusterDonut.map((c) => (
                             <div
                               key={c.cluster}
@@ -1296,7 +1335,7 @@ export default function AnalyticsDashboard({
                     </ChartCard>
                   </div>
 
-                  <div className="lg:col-span-7">
+                  <div className="min-w-0 lg:col-span-7">
                     <ChartCard
                       title="Porcentaje de personas mayores (60+) por alcaldía"
                       takeaway="Coyoacán y Benito Juárez superan el 20%, muy por encima del promedio capitalino."
@@ -1309,21 +1348,25 @@ export default function AnalyticsDashboard({
                           <BarChart
                             data={geoAgg.alcaldiasByPct60}
                             layout="vertical"
-                            margin={{ top: 24, right: 28, left: 6, bottom: 4 }}
+                            margin={
+                              isMobile
+                                ? { top: 20, right: 14, left: 0, bottom: 4 }
+                                : { top: 24, right: 28, left: 6, bottom: 4 }
+                            }
                           >
                             <CartesianGrid strokeDasharray="3 3" stroke={PALETTE.grid} horizontal={false} />
                             <XAxis
                               type="number"
                               tickFormatter={(v) => `${v}%`}
-                              tick={{ fontSize: 11, fill: PALETTE.muted }}
+                              tick={{ fontSize: isMobile ? 10 : 11, fill: PALETTE.muted }}
                               domain={[0, 24]}
                             />
                             <YAxis
                               type="category"
                               dataKey="shortName"
                               interval={0}
-                              width={112}
-                              tick={{ fontSize: 11, fill: PALETTE.forest }}
+                              width={isMobile ? 86 : 112}
+                              tick={{ fontSize: isMobile ? 10 : 11, fill: PALETTE.forest }}
                             />
                             <Tooltip
                               contentStyle={TOOLTIP_STYLE}
@@ -1379,20 +1422,26 @@ export default function AnalyticsDashboard({
                     scope="alcaldia"
                     source="INEGI · DENUE 2026 y CPV 2020"
                   >
-                    <div className="h-[300px] w-full">
+                    <div className="h-[255px] w-full sm:h-[300px]">
                       <ResponsiveContainer width="100%" height="100%">
-                        <ScatterChart margin={{ top: 10, right: 16, bottom: 20, left: 4 }}>
+                        <ScatterChart
+                          margin={
+                            isMobile
+                              ? { top: 8, right: 10, bottom: 18, left: 0 }
+                              : { top: 10, right: 16, bottom: 20, left: 4 }
+                          }
+                        >
                           <CartesianGrid strokeDasharray="3 3" stroke={PALETTE.grid} />
                           <XAxis
                             type="number"
                             dataKey="esPresion"
                             name="Presión comercial"
-                            tick={{ fontSize: 11, fill: PALETTE.muted }}
+                            tick={{ fontSize: isMobile ? 10 : 11, fill: PALETTE.muted }}
                             label={{
                               value: "Unidades de presión comercial",
                               position: "insideBottom",
                               offset: -12,
-                              fontSize: 11,
+                              fontSize: isMobile ? 10 : 11,
                               fill: PALETTE.muted,
                             }}
                           />
@@ -1400,16 +1449,27 @@ export default function AnalyticsDashboard({
                             type="number"
                             dataKey="esCuidado"
                             name="Unidades de cuidado"
-                            tick={{ fontSize: 11, fill: PALETTE.muted }}
-                            label={{
-                              value: "Cuidados",
-                              angle: -90,
-                              position: "insideLeft",
-                              fontSize: 11,
-                              fill: PALETTE.muted,
-                            }}
+                            width={isMobile ? 36 : 50}
+                            tick={{ fontSize: isMobile ? 10 : 11, fill: PALETTE.muted }}
+                            label={
+                              isMobile
+                                ? undefined
+                                : {
+                                    value: "Cuidados",
+                                    angle: -90,
+                                    position: "insideLeft",
+                                    fontSize: 11,
+                                    fill: PALETTE.muted,
+                                  }
+                            }
                           />
-                          <ZAxis type="number" dataKey="pob60" range={[45, 360]} name="Población 60+" />
+                          <ZAxis
+                            type="number"
+                            dataKey="pob60"
+                            range={isMobile ? [28, 190] : [45, 360]}
+                            name="Población 60+"
+                          />
+
                           <Tooltip
                             contentStyle={TOOLTIP_STYLE}
                             cursor={{ strokeDasharray: "3 3" }}
@@ -1434,6 +1494,9 @@ export default function AnalyticsDashboard({
                               );
                             }}
                           />
+
+                            
+
                           {selectedAlcaldiaName ? (
                             <Scatter data={geoAgg.filteredAgebPoints} name="Zonas">
                               {geoAgg.filteredAgebPoints.map((pt) => (
@@ -1527,7 +1590,7 @@ export default function AnalyticsDashboard({
               </div>
             ) : (
               <>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
                   <KpiCard
                     title={
                       selectedAlcaldiaName
@@ -1575,11 +1638,15 @@ export default function AnalyticsDashboard({
                   source="CONAPO · Proyecciones de Población"
                   selectedAlcaldiaLabel={selectedAlcaldiaName}
                 >
-                  <div className="h-[320px] w-full">
+                  <div className="h-[260px] w-full sm:h-[320px]">
                     <ResponsiveContainer width="100%" height="100%">
                       <ComposedChart
                         data={demoData.serieCdmx}
-                        margin={{ top: 10, right: 16, left: 6, bottom: 6 }}
+                        margin={
+                          isMobile
+                            ? { top: 8, right: 0, left: 0, bottom: 4 }
+                            : { top: 10, right: 16, left: 6, bottom: 6 }
+                        }
                       >
                         <defs>
                           <linearGradient id="grad60" x1="0" y1="0" x2="0" y2="1">
@@ -1588,18 +1655,20 @@ export default function AnalyticsDashboard({
                           </linearGradient>
                         </defs>
                         <CartesianGrid strokeDasharray="3 3" stroke={PALETTE.grid} />
-                        <XAxis dataKey="ano" tick={{ fontSize: 11, fill: PALETTE.forest }} />
+                        <XAxis dataKey="ano" tick={{ fontSize: isMobile ? 10 : 11, fill: PALETTE.forest }} />
                         <YAxis
                           yAxisId="left"
+                          width={isMobile ? 40 : 52}
                           tickFormatter={fmtCompact}
-                          tick={{ fontSize: 11, fill: PALETTE.muted }}
+                          tick={{ fontSize: isMobile ? 10 : 11, fill: PALETTE.muted }}
                         />
                         <YAxis
                           yAxisId="right"
                           orientation="right"
+                          width={isMobile ? 34 : 44}
                           tickFormatter={(v) => `${v}%`}
                           domain={[14, 30]}
-                          tick={{ fontSize: 11, fill: PALETTE.forest }}
+                          tick={{ fontSize: isMobile ? 10 : 11, fill: PALETTE.forest }}
                         />
                         <Tooltip
                           contentStyle={TOOLTIP_STYLE}
@@ -1662,24 +1731,30 @@ export default function AnalyticsDashboard({
                       scope="comparativo"
                       source="CONAPO 2025–2040"
                     >
-                      <div className="h-[310px] w-full">
+                      <div className="h-[260px] w-full sm:h-[310px]">
                         <ResponsiveContainer width="100%" height="100%">
                           <ComposedChart
                             data={demoData.selectedSerie}
-                            margin={{ top: 10, right: 16, left: 6, bottom: 6 }}
+                            margin={
+                              isMobile
+                                ? { top: 8, right: 0, left: 0, bottom: 4 }
+                                : { top: 10, right: 16, left: 6, bottom: 6 }
+                            }
                           >
                             <CartesianGrid strokeDasharray="3 3" stroke={PALETTE.grid} />
-                            <XAxis dataKey="ano" tick={{ fontSize: 11, fill: PALETTE.forest }} />
+                            <XAxis dataKey="ano" tick={{ fontSize: isMobile ? 10 : 11, fill: PALETTE.forest }} />
                             <YAxis
                               yAxisId="left"
+                              width={isMobile ? 40 : 52}
                               tickFormatter={fmtCompact}
-                              tick={{ fontSize: 11, fill: PALETTE.muted }}
+                              tick={{ fontSize: isMobile ? 10 : 11, fill: PALETTE.muted }}
                             />
                             <YAxis
                               yAxisId="right"
                               orientation="right"
+                              width={isMobile ? 34 : 44}
                               tickFormatter={(v) => `${v}%`}
-                              tick={{ fontSize: 11, fill: PALETTE.forest }}
+                              tick={{ fontSize: isMobile ? 10 : 11, fill: PALETTE.forest }}
                             />
                             <Tooltip
                               contentStyle={TOOLTIP_STYLE}
@@ -1729,7 +1804,7 @@ export default function AnalyticsDashboard({
                       scope="alcaldia"
                       source="CONAPO 2025–2040"
                     >
-                      <div className="h-[310px] w-full">
+                      <ScrollableChart>
                         <ResponsiveContainer width="100%" height="100%">
                           <BarChart
                             data={demoData.alcaldiasRanking2040}
@@ -1760,7 +1835,7 @@ export default function AnalyticsDashboard({
                             <Bar dataKey="pctFin" name="% 60+ (2040)" fill={PALETTE.coral} radius={[4, 4, 0, 0]} />
                           </BarChart>
                         </ResponsiveContainer>
-                      </div>
+                      </ScrollableChart>
                     </ChartCard>
                   )}
 
@@ -1771,7 +1846,7 @@ export default function AnalyticsDashboard({
                     scope="alcaldia"
                     source="INEGI · Censo 2020"
                   >
-                    <div className="h-[310px] w-full">
+                    <ScrollableChart>
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart
                           data={[...geoAgg.alcaldias].sort((a, b) => b.pob60 - a.pob60)}
@@ -1799,7 +1874,7 @@ export default function AnalyticsDashboard({
                           <Bar dataKey="pob60M" name="Hombres 60+" stackId="sexo" fill={PALETTE.forest} radius={[4, 4, 0, 0]} />
                         </BarChart>
                       </ResponsiveContainer>
-                    </div>
+                    </ScrollableChart>
                   </ChartCard>
                 </div>
               </>
@@ -1818,7 +1893,7 @@ export default function AnalyticsDashboard({
               </div>
             ) : (
               <>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
                   <KpiCard
                     title="Mayores 60+ con discapacidad"
                     value={fmtPct(cuidadosData.enadid.pct_discapacidad_en_60ymas, 1)}
@@ -1865,7 +1940,7 @@ export default function AnalyticsDashboard({
                     source="INEGI · ENUT 2024"
                     selectedAlcaldiaLabel={selectedAlcaldiaName}
                   >
-                    <div className="h-[300px] w-full">
+                    <ScrollableChart>
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart
                           data={cuidadosData.enutChart}
@@ -1881,8 +1956,8 @@ export default function AnalyticsDashboard({
                           <YAxis
                             type="category"
                             dataKey="rubro"
-                            width={150}
-                            tick={{ fontSize: 11, fill: PALETTE.forest }}
+                            width={isMobile ? 96 : 150}
+                            tick={{ fontSize: isMobile ? 10 : 11, fill: PALETTE.forest }}
                           />
                           <Tooltip
                             contentStyle={TOOLTIP_STYLE}
@@ -1896,7 +1971,7 @@ export default function AnalyticsDashboard({
                           <Bar dataKey="Hombres" fill={PALETTE.forest} radius={[0, 4, 4, 0]} />
                         </BarChart>
                       </ResponsiveContainer>
-                    </div>
+                    </ScrollableChart>
                   </ChartCard>
 
                   <ChartCard
@@ -1923,8 +1998,8 @@ export default function AnalyticsDashboard({
                           <YAxis
                             type="category"
                             dataKey="grupo"
-                            width={145}
-                            tick={{ fontSize: 11, fill: PALETTE.forest }}
+                            width={isMobile ? 96 : 145}
+                            tick={{ fontSize: isMobile ? 10 : 11, fill: PALETTE.forest }}
                           />
                           <Tooltip
                             contentStyle={TOOLTIP_STYLE}
@@ -1942,7 +2017,7 @@ export default function AnalyticsDashboard({
                 </div>
 
                 <div className="grid gap-5 lg:grid-cols-12">
-                  <div className="lg:col-span-7">
+                  <div className="min-w-0 lg:col-span-7">
                     <ChartCard
                       title="Personas con discapacidad y limitación por alcaldía"
                       takeaway="Iztapalapa y Gustavo A. Madero concentran el mayor volumen absoluto de dependencia."
@@ -1950,7 +2025,7 @@ export default function AnalyticsDashboard({
                       scope="alcaldia"
                       source="INEGI · Censo 2020"
                     >
-                      <div className="h-[310px] w-full">
+                      <ScrollableChart>
                         <ResponsiveContainer width="100%" height="100%">
                           <BarChart
                             data={[...geoAgg.alcaldias].sort(
@@ -1980,11 +2055,11 @@ export default function AnalyticsDashboard({
                             <Bar dataKey="pconLimi" name="Limitación funcional" stackId="dl" fill={PALETTE.amber} radius={[4, 4, 0, 0]} />
                           </BarChart>
                         </ResponsiveContainer>
-                      </div>
+                      </ScrollableChart>
                     </ChartCard>
                   </div>
 
-                  <div className="lg:col-span-5">
+                  <div className="min-w-0 lg:col-span-5">
                     <ChartCard
                       title={
                         selectedAlcaldiaName
@@ -2013,8 +2088,8 @@ export default function AnalyticsDashboard({
                               <YAxis
                                 type="category"
                                 dataKey="label"
-                                width={118}
-                                tick={{ fontSize: 11, fill: PALETTE.forest }}
+                                width={isMobile ? 94 : 118}
+                                tick={{ fontSize: isMobile ? 10 : 11, fill: PALETTE.forest }}
                               />
                               <Tooltip
                                 contentStyle={TOOLTIP_STYLE}
@@ -2029,29 +2104,29 @@ export default function AnalyticsDashboard({
                           </ResponsiveContainer>
                         </div>
 
-                        <div className="grid grid-cols-3 gap-2">
-                          <div className="rounded-xl border border-[#e3eae4] bg-[#f7f8f5] p-2.5">
-                            <p className="text-[10px] font-bold uppercase text-[#5c7065]">CLUES Salud</p>
-                            <p className="mt-0.5 font-display text-xl font-semibold text-[#173d2d]">
+                        <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+                          <div className="rounded-xl border border-[#e3eae4] bg-[#f7f8f5] p-2 sm:p-2.5">
+                            <p className="text-[9px] font-bold uppercase text-[#5c7065] sm:text-[10px]">CLUES Salud</p>
+                            <p className="mt-0.5 font-display text-lg font-semibold text-[#173d2d] sm:text-xl">
                               {fmtInt(infraData.sum.cluesTotal)}
                             </p>
-                            <p className="text-[10px] text-[#66786e]">
+                            <p className="text-[9px] text-[#66786e] sm:text-[10px]">
                               {fmtInt(infraData.sum.cluesHosp)} hosp. · {fmtInt(infraData.sum.cluesRehab)} rehab.
                             </p>
                           </div>
-                          <div className="rounded-xl border border-[#e3eae4] bg-[#f7f8f5] p-2.5">
-                            <p className="text-[10px] font-bold uppercase text-[#5c7065]">PILARES</p>
-                            <p className="mt-0.5 font-display text-xl font-semibold text-[#2d7457]">
+                          <div className="rounded-xl border border-[#e3eae4] bg-[#f7f8f5] p-2 sm:p-2.5">
+                            <p className="text-[9px] font-bold uppercase text-[#5c7065] sm:text-[10px]">PILARES</p>
+                            <p className="mt-0.5 font-display text-lg font-semibold text-[#2d7457] sm:text-xl">
                               {fmtInt(infraData.sum.pilares)}
                             </p>
-                            <p className="text-[10px] text-[#66786e]">Centros activos</p>
+                            <p className="text-[9px] text-[#66786e] sm:text-[10px]">Centros activos</p>
                           </div>
-                          <div className="rounded-xl border border-[#e3eae4] bg-[#f7f8f5] p-2.5">
-                            <p className="text-[10px] font-bold uppercase text-[#5c7065]">Infra. Social</p>
-                            <p className="mt-0.5 font-display text-xl font-semibold text-[#ed795f]">
+                          <div className="rounded-xl border border-[#e3eae4] bg-[#f7f8f5] p-2 sm:p-2.5">
+                            <p className="text-[9px] font-bold uppercase text-[#5c7065] sm:text-[10px]">Infra. Social</p>
+                            <p className="mt-0.5 font-display text-lg font-semibold text-[#ed795f] sm:text-xl">
                               {fmtInt(infraData.sum.infraSocial)}
                             </p>
-                            <p className="text-[10px] text-[#66786e]">Equipamiento</p>
+                            <p className="text-[9px] text-[#66786e] sm:text-[10px]">Equipamiento</p>
                           </div>
                         </div>
                       </div>
@@ -2074,7 +2149,7 @@ export default function AnalyticsDashboard({
               </div>
             ) : (
               <>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
                   <KpiCard
                     title={selectedAlcaldiaName ? `Pobreza (${selectedAlcaldiaName})` : "Pobreza multidimensional"}
                     value={fmtPct(economiaData.activeConeval.pobreza_pct_2020, 1)}
@@ -2123,7 +2198,7 @@ export default function AnalyticsDashboard({
                     scope={selectedAlcaldiaName ? "comparativo" : "estatal"}
                     source="CONEVAL 2010–2020"
                   >
-                    <div className="h-[280px] w-full">
+                    <div className="h-[240px] w-full sm:h-[280px]">
                       <ResponsiveContainer width="100%" height="100%">
                         <ComposedChart
                           data={economiaData.evolucionPobreza}
@@ -2132,9 +2207,10 @@ export default function AnalyticsDashboard({
                           <CartesianGrid strokeDasharray="3 3" stroke={PALETTE.grid} />
                           <XAxis dataKey="ano" tick={{ fontSize: 12, fill: PALETTE.forest }} />
                           <YAxis
+                            width={isMobile ? 36 : 48}
                             tickFormatter={(v) => `${v}%`}
                             domain={[0, "dataMax + 8"]}
-                            tick={{ fontSize: 11, fill: PALETTE.muted }}
+                            tick={{ fontSize: isMobile ? 10 : 11, fill: PALETTE.muted }}
                           />
                           <Tooltip
                             contentStyle={TOOLTIP_STYLE}
@@ -2191,8 +2267,8 @@ export default function AnalyticsDashboard({
                           <YAxis
                             type="category"
                             dataKey="indicador"
-                            width={136}
-                            tick={{ fontSize: 11, fill: PALETTE.forest }}
+                            width={isMobile ? 96 : 136}
+                            tick={{ fontSize: isMobile ? 10 : 11, fill: PALETTE.forest }}
                           />
                           <Tooltip
                             contentStyle={TOOLTIP_STYLE}
@@ -2213,7 +2289,7 @@ export default function AnalyticsDashboard({
                 </div>
 
                 <div className="grid gap-5 lg:grid-cols-12">
-                  <div className="lg:col-span-7">
+                  <div className="min-w-0 lg:col-span-7">
                     <ChartCard
                       title="Carencia de seguridad social y pobreza por alcaldía"
                       takeaway="Incluso alcaldías centrales con baja pobreza superan el 32% sin seguridad social."
@@ -2221,7 +2297,7 @@ export default function AnalyticsDashboard({
                       scope="alcaldia"
                       source="CONEVAL 2020"
                     >
-                      <div className="h-[310px] w-full">
+                      <ScrollableChart>
                         <ResponsiveContainer width="100%" height="100%">
                           <BarChart
                             data={economiaData.rankingConeval}
@@ -2249,11 +2325,11 @@ export default function AnalyticsDashboard({
                             <Bar dataKey="pobreza2020" name="Pobreza 2020" fill={PALETTE.coral} radius={[4, 4, 0, 0]} />
                           </BarChart>
                         </ResponsiveContainer>
-                      </div>
+                      </ScrollableChart>
                     </ChartCard>
                   </div>
 
-                  <div className="lg:col-span-5">
+                  <div className="min-w-0 lg:col-span-5">
                     <ChartCard
                       title="Ingresos en el sector de cuidados remunerados"
                       takeaway="Quienes tienen 60+ años y siguen trabajando en cuidados ganan menos de un tercio del promedio."

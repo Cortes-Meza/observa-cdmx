@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import DeckGL from '@deck.gl/react';
+import { FlyToInterpolator } from '@deck.gl/core';
 import { GeoJsonLayer, BitmapLayer } from '@deck.gl/layers';
 import { TileLayer } from '@deck.gl/geo-layers';
 import axios from 'axios';
@@ -9,8 +10,10 @@ import { HeatmapLayer } from '@deck.gl/aggregation-layers';
 
 const ENV_API = (
   import.meta as ImportMeta & { env?: Record<string, string | undefined> }
-).env?.VITE_API_URL;
-const API_ROOT = (ENV_API || "http://127.0.0.1:8000").replace(/\/+$/, "");
+).env?.VITE_API_URL?.trim();
+const MAP_DATA_URL = ENV_API
+  ? `${ENV_API.replace(/\/+$/, "")}/api/v1/observatorio/mapa`
+  : "/data/observatorio_final.geojson";
 
 
 type IconName =
@@ -162,33 +165,7 @@ function Icon({
   );
 }
 
-function LogoMark({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 48 48"
-      fill="none"
-      role="img"
-      aria-label="Símbolo de ciudad, cuidados y vivienda"
-    >
-      <rect width="48" height="48" rx="14" fill="#163D2D" />
-      <path
-        d="M10 35V27h5v-7h5v-5h8v5h5v7h5v8"
-        stroke="#EFB65C"
-        strokeWidth="2.2"
-        strokeLinejoin="round"
-      />
-      <path d="M24 12V8m-2 4h4" stroke="#EFB65C" strokeWidth="1.8" strokeLinecap="round" />
-      <circle cx="24" cy="23" r="3.2" fill="#ED795F" />
-      <path
-        d="M14.5 29.5c2.3 5.1 5.4 7.5 9.5 7.5s7.2-2.4 9.5-7.5M17.5 28.5c1.5 2.8 3.7 4.2 6.5 4.2s5-1.4 6.5-4.2"
-        stroke="white"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
+
 
 const areas = [
   {
@@ -225,7 +202,7 @@ const objectives = [
   "Diagnosticar brechas de cuidado y envejecimiento a escala AGEB",
   "Identificar zonas de prioridad crítica ante presión urbana",
   "Fundamentar con evidencia la propuesta Arraigo Mayor",
-  "Democratizar información pública bajo disociación estadística (k ≥ 10)",
+  "Democratizar información pública bajo disociación de datos",
 ];
 
 const platformComponents = [
@@ -277,7 +254,7 @@ const scopeBlocks = [
   {
     num: "02",
     title: "Privacidad desde el diseño",
-    text: "Toda visualización poblacional permanece agregada a escala AGEB bajo disociación estadística (k ≥ 10), con exclusión de zonas no habitacionales o por debajo del umbral de anonimato y alineación conceptual con la LGPDPPSO y la LFPDPPP (2025).",
+    text: "Toda visualización poblacional permanece agregada a escala AGEB bajo disociación estadística, con exclusión de zonas no habitacionales o por debajo del umbral de anonimato y alineación conceptual con la LGPDPPSO y la LFPDPPP (2025).",
   },
   {
     num: "03",
@@ -390,7 +367,7 @@ const CLUSTER_META: Record<
   { label: string; badge: string; priority: string; basePressure: number; baseGap: number }
 > = {
   3: {
-    label: "Riesgo Crítico · Zona Cero",
+    label: "Riesgo Crítico",
     badge: "bg-[#8c1d2c] text-white",
     priority: "Prioridad de intervención crítica",
     basePressure: 84,
@@ -506,7 +483,7 @@ function Observatory({ onBack }: { onBack: () => void }) {
     dif: false,
   });
   const [discount, setDiscount] = useState(35);
-  const [mapView, setMapView] = useState<MapView>("3D");
+  const [mapView, setMapView] = useState<MapView>("2D");
   const [workspaceView, setWorkspaceView] = useState<"map" | "dashboard">("map");
   const [query, setQuery] = useState("");
   const [diagnosisOpen, setDiagnosisOpen] = useState(true);
@@ -538,6 +515,39 @@ function Observatory({ onBack }: { onBack: () => void }) {
     }
   });
 
+  const [viewState, setViewState] = useState<any>(INITIAL_VIEW_STATE);
+
+// Ajusta solo la inclinación al alternar entre 2D, 3D y Calor sin perder el encuadre actual
+useEffect(() => {
+  setViewState((prev: any) => ({
+    ...prev,
+    pitch: mapView === "3D" ? 45 : 0,
+    transitionDuration: 450,
+  }));
+}, [mapView]);
+
+// Selecciona un AGEB y hace fly-to suave hacia su centroide
+const focusAgeb = (feature: any) => {
+  if (!feature?.properties) return;
+
+  setAgebSeleccionado(feature.properties);
+  setDiagnosisOpen(true);
+  if (isMobile) setMobileSheet("diagnosis");
+
+  const centroid = getFeatureCentroid(feature.geometry);
+  if (!centroid) return;
+
+  const [longitude, latitude] = centroid;
+  setViewState((prev: any) => ({
+    ...prev,
+    longitude,
+    latitude,
+    zoom: 14.5, // Encuadre ideal para un AGEB; sube a 15 si lo quieres más cerca
+    transitionDuration: 900,
+    transitionInterpolator: new FlyToInterpolator(),
+  }));
+};
+
   const handleCloseTour = () => {
     try {
       window.localStorage.setItem(TOUR_STORAGE_KEY, "1");
@@ -560,7 +570,7 @@ function Observatory({ onBack }: { onBack: () => void }) {
   const [agebSeleccionado, setAgebSeleccionado] = useState<any>(null);
   const [baseMap, setBaseMap] = useState<"croquis" | "calles" | "satelital" | "oscuro">("croquis");
   const [showPolygons, setShowPolygons] = useState<boolean>(true);
-  const [polygonOpacity, setPolygonOpacity] = useState<number>(0.85);
+  const [polygonOpacity, setPolygonOpacity] = useState<number>(0.35);
   const [mapMode, setMapMode] = useState<"clusters" | "axis">("clusters");
 
   const MAP_STYLES = {
@@ -572,11 +582,11 @@ function Observatory({ onBack }: { onBack: () => void }) {
 
   // 2. Conexión con tu servidor FastAPI
   useEffect(() => {
-    axios.get(`${API_ROOT}/api/v1/observatorio/mapa`)
+    axios.get(MAP_DATA_URL)
       .then(response => {
         setGeoData(response.data);
       })
-      .catch(error => console.error("Error al conectar con FastAPI:", error));
+      .catch(error => console.error("Error al cargar datos del mapa:", error));
   }, []);
 
 
@@ -1016,9 +1026,7 @@ function Observatory({ onBack }: { onBack: () => void }) {
       },
       onClick: (info: any) => {
         if (info.object) {
-          setAgebSeleccionado(info.object.properties);
-          setDiagnosisOpen(true);
-          if (isMobile) setMobileSheet("diagnosis");
+          focusAgeb(info.object);
         }
       },
     }),
@@ -1359,7 +1367,7 @@ function Observatory({ onBack }: { onBack: () => void }) {
         `Fuentes: INEGI (Censo 2020 y DENUE 2026). Clasificación territorial mediante modelo estadístico K-Means.`
       : `OBSERVA — Panorama CDMX\n` +
         `Zonas analizables (AGEBs): ${cdmxStats.analyzableCount.toLocaleString("es-MX")}\n` +
-        `Zonas en Riesgo Crítico · Zona Cero: ${cdmxStats.criticalCount.toLocaleString("es-MX")}\n` +
+        `Zonas en Riesgo Crítico: ${cdmxStats.criticalCount.toLocaleString("es-MX")}\n` +
         `Promedio CDMX de población mayor (60+): ${cdmxStats.avgPct60}% (${cdmxStats.totalPob60.toLocaleString("es-MX")} personas mayores)\n` +
         `Escenario predial CDMX: ${discount}% · Personas protegidas estimadas: ${protectedPeople.toLocaleString("es-MX")}\n` +
         `Fuentes: INEGI (Censo 2020 y DENUE 2026). Clasificación territorial mediante modelo estadístico K-Means.`;
@@ -1389,10 +1397,8 @@ function Observatory({ onBack }: { onBack: () => void }) {
         {/* LIENZO REAL CONECTADO AL BACKEND */}
         <DeckGL
           style={{ width: "100%", height: "100%", position: "relative" }}
-          initialViewState={{
-            ...INITIAL_VIEW_STATE,
-            pitch: mapView === "3D" ? 45 : 0,
-          }}
+          viewState={viewState}
+          onViewStateChange={({ viewState: nextViewState }: any) => setViewState(nextViewState)}
           controller={true}
           layers={deckLayers}
           getTooltip={({ object }: any) =>
@@ -1415,16 +1421,15 @@ function Observatory({ onBack }: { onBack: () => void }) {
           <button
             type="button"
             onClick={onBack}
-            className="flex items-center gap-2.5 text-left transition hover:opacity-85"
+            className="flex items-center text-left transition hover:opacity-85"
             aria-label="Volver al inicio de OBSERVA"
           >
-            <LogoMark className="h-9 w-9 shrink-0 shadow-sm" />
-            <span className="hidden sm:block">
+            <span>
               <span className="block font-display text-[17px] font-semibold leading-none tracking-[-.02em] text-[#17382a]">
                 OBSERVA
               </span>
-              <span className="mt-0.5 block text-[8px] font-semibold uppercase tracking-[.18em] text-[#668073]">
-                Ciudad · Cuidados · Vivienda
+              <span className="mt-0.5 hidden text-[8px] font-semibold uppercase tracking-[.18em] text-[#668073] sm:block">
+                Redes de apoyo y cuidado
               </span>
             </span>
           </button>
@@ -2031,7 +2036,7 @@ function Observatory({ onBack }: { onBack: () => void }) {
                       <span className="text-center">Riesgo Moderado</span>
                       <span className="text-center text-[#b74f42]">Riesgo Alto</span>
                       <span className="text-right font-bold text-[#8c1d2c]">
-                        Riesgo Crítico · Zona Cero
+                        Riesgo Crítico
                       </span>
                     </>
                   )}
@@ -2214,7 +2219,7 @@ function Observatory({ onBack }: { onBack: () => void }) {
                             Zonas de prioridad crítica
                           </p>
                           <span className="rounded-full bg-[#8c1d2c] px-2 py-1 text-[7px] font-bold uppercase text-white">
-                            Riesgo Crítico · Zona Cero
+                            Riesgo Crítico
                           </span>
                         </div>
                         <div className="mt-3 flex items-end gap-2">
@@ -2274,9 +2279,7 @@ function Observatory({ onBack }: { onBack: () => void }) {
                       {cdmxStats.topRiskFeature && (
                         <button
                           type="button"
-                          onClick={() =>
-                            setAgebSeleccionado(cdmxStats.topRiskFeature.properties)
-                          }
+                          onClick={() => focusAgeb(cdmxStats.topRiskFeature)}
                           className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#ed795f] px-4 py-3 text-[10px] font-bold text-white shadow-[0_8px_20px_rgba(237,121,95,.25)] transition hover:bg-[#db6b54]"
                         >
                           <span>Explorar la zona de mayor riesgo</span>
@@ -2753,7 +2756,7 @@ const INITIAL_VIEW_STATE = {
   longitude: -99.1332,
   latitude: 19.4326,
   zoom: 11,
-  pitch: 45, // Se conecta perfecto con tu botón "3D" de arriba
+  pitch: 0, // Se conecta perfecto con tu botón "3D" de arriba
   bearing: 0
 };
 
@@ -2807,18 +2810,15 @@ export default function App() {
         <div className="mx-auto flex h-[76px] max-w-[1240px] items-center justify-between px-5 lg:px-8">
           <a
             href="#inicio"
-            className="flex items-center gap-3"
+            className="block"
             onClick={closeMenu}
             aria-label="OBSERVA, inicio"
           >
-            <LogoMark className="h-11 w-11 shrink-0 shadow-sm" />
-            <span>
-              <span className="block font-display text-[21px] font-semibold leading-none tracking-[-.02em]">
-                OBSERVA
-              </span>
-              <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[.22em] text-[#668073]">
-                Economía del Cuidado · CDMX
-              </span>
+            <span className="block font-display text-[21px] font-semibold leading-none tracking-[-.02em]">
+              OBSERVA
+            </span>
+            <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[.22em] text-[#668073]">
+              Redes de apoyo y cuidado
             </span>
           </a>
 
@@ -2895,7 +2895,7 @@ export default function App() {
             <div>
               <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#cad8cd] bg-white/65 px-3.5 py-2 text-[11px] font-bold uppercase tracking-[.16em] text-[#315d49]">
                 <span className="h-2 w-2 rounded-full bg-[#ed795f] shadow-[0_0_0_4px_rgba(237,121,95,.15)]" />
-                Observatorio ciudadano y académico · CDMX
+                Observatorio académico · CDMX
               </div>
               <h1 className="font-display text-[44px] font-medium leading-[1.04] tracking-[-.045em] text-[#132d23] sm:text-[58px] lg:text-[68px]">
                 Datos para cuidar el <span className="italic text-[#2d7457]">arraigo.</span>
@@ -2943,7 +2943,7 @@ export default function App() {
                 <span>
                   <strong className="text-[#264337]">Datos abiertos y auditables</strong>
                   <br />
-                  Agregación territorial AGEB bajo disociación estadística (k ≥ 10)
+                  Fuentes: INEGI, CONAPO, CONEVAL, Secretaría de Salud y Gobierno CDMX.
                 </span>
               </div>
             </div>
@@ -2997,16 +2997,16 @@ export default function App() {
                     </button>
                   </div>
 
-                  {/* Área visual principal 16:10 */}
+                  {/* Área visual principal */}
                   <div className="p-3 sm:p-4">
                     <button
                       type="button"
                       onClick={openObservatory}
-                      className="group relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#dfe5e0] bg-[#f7f8f5] text-left focus:outline-none focus:ring-2 focus:ring-[#163d2d]/30"
+                      className="group relative block w-full overflow-hidden rounded-xl border border-[#dfe5e0] bg-[#f7f8f5] text-left focus:outline-none focus:ring-2 focus:ring-[#163d2d]/30"
                       aria-label="Abrir plataforma interactiva de OBSERVA"
                     >
                       {previewImgError[previewTab] ? (
-                        <div className="flex h-full w-full flex-col items-center justify-center px-6 text-center">
+                        <div className="flex aspect-video w-full flex-col items-center justify-center px-6 text-center">
                           <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#e8efe9] text-[#163d2d]">
                             <Icon name={previewTab === "mapa" ? "layers" : "chart"} size={20} />
                           </span>
@@ -3028,7 +3028,7 @@ export default function App() {
                           onError={() =>
                             setPreviewImgError((prev) => ({ ...prev, [previewTab]: true }))
                           }
-                          className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.015]"
+                          className="block h-auto w-full transition duration-300 group-hover:scale-[1.015]"
                         />
                       )}
 
@@ -3037,12 +3037,12 @@ export default function App() {
                         <Icon name="arrow" size={13} />
                       </span>
                     </button>
-
+                    
                     <p className="mt-2.5 text-[11px] font-medium text-[#5d7066]">
                       {activePreview.caption}
                     </p>
                   </div>
-
+                    
                   {/* Franja inferior integrada con 4 mini-indicadores + badge de fuentes */}
                   <div className="border-t border-[#e5ebe6] bg-[#f7f8f5] px-3.5 py-3 sm:px-4">
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -3068,10 +3068,7 @@ export default function App() {
 
                     <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[10px]">
                       <span className="font-medium text-[#66776e]">
-                        Cobertura verificada · Ciudad de México
-                      </span>
-                      <span className="inline-flex items-center rounded-full bg-[#efb65c]/35 px-2.5 py-0.5 font-bold tracking-wide text-[#3e2e14]">
-                        CPV 2020 · DENUE 2026
+                        Cobertura territorial · Ciudad de México
                       </span>
                     </div>
                   </div>
@@ -3317,8 +3314,7 @@ export default function App() {
         <div className="mx-auto max-w-[1240px] px-5 py-14 lg:px-8">
           <div className="flex flex-col justify-between gap-10 border-b border-white/10 pb-12 md:flex-row">
             <div>
-              <a href="#inicio" className="flex items-center gap-3">
-                <LogoMark className="h-11 w-11 shrink-0" />
+              <a href="#inicio" className="inline-block">
                 <span className="font-display text-xl font-semibold">OBSERVA</span>
               </a>
               <p className="mt-5 max-w-sm text-sm leading-6 text-white/55">
@@ -3381,7 +3377,7 @@ export default function App() {
                     Alcance cívico
                   </a>
                   <a className="block hover:text-white" href="#alcance">
-                    Privacidad (k ≥ 10)
+                    Privacidad
                   </a>
                   <a className="block hover:text-white" href="#alcance">
                     10 fuentes oficiales
@@ -3392,7 +3388,6 @@ export default function App() {
           </div>
           <div className="flex flex-col justify-between gap-3 pt-7 text-[11px] text-white/40 sm:flex-row">
             <p>© 2026 OBSERVA · Observatorio de Datos para la Economía del Cuidado (CDMX)</p>
-            <p>Datos abiertos · Privacidad desde el diseño · CPV 2020 · DENUE 2026</p>
           </div>
         </div>
       </footer>
